@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { LOT_MS } from "@/lib/config";
 import { usePoll, useCountdown, Timer, fmt, store } from "@/lib/client";
 
 export default function AdminPage() {
@@ -125,7 +126,7 @@ function Admin({ pass, onLogout }) {
             if (j.ok) setProduct("");
           }}>
             <input value={product} onChange={(e) => setProduct(e.target.value)} placeholder="Nome do produto" maxLength={80} />
-            <button className="auto" disabled={!product.trim() || data.users.length === 0}>Iniciar (60s)</button>
+            <button className="auto" disabled={!product.trim() || data.users.length === 0}>Iniciar ({LOT_MS / 1000}s)</button>
           </form>
         )}
         {!running && data.users.length === 0 && <p className="muted" style={{ fontSize: 14, marginBottom: 0 }}>Cadastre participantes antes de iniciar um lote.</p>}

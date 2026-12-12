@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { LOT_MS, BID_ADD_MS } from "@/lib/config";
 import { usePoll, useCountdown, Timer, fmt, store } from "@/lib/client";
 
 const INCS = [1, 5, 10, 50];
@@ -181,7 +182,7 @@ function Room({ code, onLogout }) {
           </form>
           {leading && <div className="msg ok">Você tem o maior lance. Aguarde alguém cobrir.</div>}
           {msg && <div className={msg.ok ? "msg ok" : "msg err"}>{msg.text}</div>}
-          <p className="muted" style={{ fontSize: 13, marginBottom: 0 }}>Cada lance soma 15s ao relógio (máximo de 60s).</p>
+          <p className="muted" style={{ fontSize: 13, marginBottom: 0 }}>Cada lance soma {BID_ADD_MS / 1000}s ao relógio (máximo de {LOT_MS / 1000}s).</p>
         </div>
       )}
 

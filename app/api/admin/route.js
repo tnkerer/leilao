@@ -1,3 +1,4 @@
+import { LOT_MS } from "@/lib/config";
 import { run, list } from "@/lib/db";
 import * as S from "@/lib/scripts";
 import { json, cleanCode, isAdmin, safe } from "@/lib/http";
@@ -81,7 +82,7 @@ export async function POST(req) {
       case "startLot": {
         const name = String(b.name || "").trim().slice(0, 80);
         if (!name) return json({ ok: false, error: "Digite o nome do produto." }, 400);
-        r = await run(S.START_LOT, [Date.now(), name, 60000]);
+        r = await run(S.START_LOT, [Date.now(), name, LOT_MS]);
         break;
       }
       case "endNow":
